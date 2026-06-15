@@ -1,0 +1,9 @@
+# YOLO model files
+*.pt
+
+# Old project folder
+/Blind-Object-Detection-2/
+
+# Training outputs
+runs/
+logs/
