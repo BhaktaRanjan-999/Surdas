@@ -1,0 +1,19 @@
+{
+  "name": "offline_nav_app",
+  "version": "1.0.0",
+  "main": "backend/server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node backend/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "electron": "^42.4.1",
+    "express": "^5.2.1",
+    "sqlite3": "^6.0.1",
+    "ws": "^8.21.0"
+  }
+}

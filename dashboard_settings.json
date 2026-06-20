@@ -1,0 +1,8 @@
+{
+    "stream_url": "http://192.168.4.1/stream",
+    "fallback_webcam": true,
+    "yolo_model": "yolov8n.pt",
+    "conf_threshold": 0.4,
+    "enable_ai": true,
+    "safety_distance": 1.8
+}

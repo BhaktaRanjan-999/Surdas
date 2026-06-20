@@ -9,7 +9,6 @@ import csv
 import os
 import subprocess
 
-# ================== CONFIG ==================
 KNOWN_WIDTH_METERS = 0.5
 FOCAL_LENGTH = 600
 SPEECH_INTERVAL = 5
@@ -17,16 +16,13 @@ CONF_THRESHOLD = 0.5
 MAX_DISTANCE = 3.0
 IMG_SIZE = 416
 
-# ================== DEVICE ==================
 device = "cuda" if torch.cuda.is_available() else "cpu"
 print(f"Using device: {device}")
 
-# ================== MODEL ==================
 model = YOLO("yolov8n.pt")
 model.to(device)
 torch.backends.cudnn.benchmark = True
 
-# ================== LOGGING SETUP ==================
 if not os.path.exists("logs"):
     os.makedirs("logs")
 
@@ -65,9 +61,8 @@ if not csv_exists:
         "frame_number"
     ])
 
-# ================== CAMERA STREAM (LAPTOP) ==================
 def open_stream():
-    cap = cv2.VideoCapture(0)  # 0 = default webcam
+    cap = cv2.VideoCapture(0) 
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
     cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
@@ -75,13 +70,13 @@ def open_stream():
 
 cap = open_stream()
 
-# ================== WINDOWS NATIVE TTS ==================
 def speak(text):
     safe_text = text.replace("'", "")
     command = f"""
     Add-Type -AssemblyName System.Speech;
     $speak = New-Object System.Speech.Synthesis.SpeechSynthesizer;
     $speak.Speak('{safe_text}');
+    $speak.SelectVoice("Microsoft Zira Desktop");
     """
     subprocess.Popen(
         ["powershell", "-Command", command],
@@ -89,7 +84,6 @@ def speak(text):
         stderr=subprocess.DEVNULL
     )
 
-# ================== HELPERS ==================
 def get_distance(pixel_width):
     if pixel_width <= 0:
         return 999
@@ -106,8 +100,7 @@ def get_direction(center_x, frame_width):
     else:
         return "Stop"
 
-# ================== MAIN LOOP ==================
-print("🚀 Navigation Assistant Running (Laptop Camera Mode)")
+print("Navigation Assistant Running (Laptop Camera Mode)")
 
 last_speech_time = 0.0
 last_valid_message = None

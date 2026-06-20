@@ -7,3 +7,6 @@
 # Training outputs
 runs/
 logs/
+
+# Node dependencies
+node_modules/
